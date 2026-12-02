@@ -1,0 +1,2124 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Braylon's Advanced Algebra II Study Guide</title>\
+    <link rel="preconnect" href="https://fonts.googleapis.com">\
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\
+    <style>\
+        /* ==========================================================================\
+           DESIGN TOKENS: Warm Ivory/Parchment, Deep Forest Emerald & Brushed Bronze\
+           ========================================================================== */\
+        :root \{\
+            --bg-parchment: #faf7f2;\
+            --bg-paper: #ffffff;\
+            --bg-sage-tint: #f1f6f3;\
+            --bg-warm-tint: #f7f1e5;\
+            --emerald-deep: #153c2e;\
+            --emerald-mid: #225945;\
+            --emerald-soft: #3a7d64;\
+            --sage-border: #cde0d7;\
+            --bronze-accent: #9c6b30;\
+            --bronze-light: #f4ead8;\
+            --bronze-border: #dfc7a3;\
+            --text-ink: #1e2923;\
+            --text-muted: #52635b;\
+            --success-bg: #ebf7f1;\
+            --success-border: #6bc29b;\
+            --success-text: #134731;\
+            --gentle-bg: #fdf5eb;\
+            --gentle-border: #e5b57c;\
+            --gentle-text: #6e4214;\
+            --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;\
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\
+            --font-math: 'Cambria Math', 'Times New Roman', Georgia, serif;\
+            --shadow-paper: 0 4px 20px rgba(21, 60, 46, 0.06);\
+            --shadow-card: 0 8px 28px rgba(21, 60, 46, 0.08);\
+            --radius-lg: 16px;\
+            --radius-md: 12px;\
+            --radius-sm: 8px;\
+        \}\
+\
+        * \{\
+            box-sizing: border-box;\
+            margin: 0;\
+            padding: 0;\
+        \}\
+\
+        body \{\
+            font-family: var(--font-sans);\
+            background-color: var(--bg-parchment);\
+            color: var(--text-ink);\
+            line-height: 1.65;\
+            -webkit-font-smoothing: antialiased;\
+            background-image: radial-gradient(rgba(21, 60, 46, 0.04) 1px, transparent 0);\
+            background-size: 24px 24px;\
+        \}\
+\
+        /* Math Formatting Helpers */\
+        .math \{\
+            font-family: var(--font-math);\
+            font-size: 1.12em;\
+            letter-spacing: 0.01em;\
+            color: var(--emerald-deep);\
+            font-weight: 600;\
+        \}\
+\
+        .math-block \{\
+            display: block;\
+            background: var(--bg-sage-tint);\
+            border: 1px solid var(--sage-border);\
+            border-radius: var(--radius-sm);\
+            padding: 0.75rem 1.1rem;\
+            margin: 0.75rem 0;\
+            font-family: var(--font-math);\
+            font-size: 1.25rem;\
+            color: var(--emerald-deep);\
+            text-align: center;\
+            font-weight: 600;\
+        \}\
+\
+        .frac \{\
+            display: inline-flex;\
+            flex-direction: column;\
+            vertical-align: middle;\
+            text-align: center;\
+            font-size: 0.88em;\
+            margin: 0 0.18em;\
+            line-height: 1.15;\
+        \}\
+\
+        .frac > span:first-child \{\
+            border-bottom: 1.5px solid currentColor;\
+            padding: 0 0.25em 0.1em;\
+        \}\
+\
+        .frac > span:last-child \{\
+            padding: 0.1em 0.25em 0;\
+        \}\
+\
+        /* ==========================================================================\
+           STICKY PROGRESS HEADER\
+           ========================================================================== */\
+        .top-bar \{\
+            position: sticky;\
+            top: 0;\
+            z-index: 100;\
+            background: rgba(250, 247, 242, 0.94);\
+            backdrop-filter: blur(10px);\
+            border-bottom: 1px solid var(--sage-border);\
+            padding: 0.8rem 1.25rem;\
+        \}\
+\
+        .top-bar-inner \{\
+            max-width: 960px;\
+            margin: 0 auto;\
+            display: flex;\
+            flex-wrap: wrap;\
+            align-items: center;\
+            justify-content: space-between;\
+            gap: 0.85rem;\
+        \}\
+\
+        .brand-title \{\
+            font-family: var(--font-serif);\
+            font-size: 1.2rem;\
+            font-weight: 700;\
+            color: var(--emerald-deep);\
+            display: flex;\
+            align-items: center;\
+            gap: 0.5rem;\
+        \}\
+\
+        .progress-cluster \{\
+            display: flex;\
+            align-items: center;\
+            gap: 1rem;\
+            flex-wrap: wrap;\
+        \}\
+\
+        .progress-pill \{\
+            display: flex;\
+            align-items: center;\
+            gap: 0.6rem;\
+            background: var(--bg-paper);\
+            border: 1px solid var(--sage-border);\
+            padding: 0.35rem 0.8rem;\
+            border-radius: 999px;\
+            font-size: 0.82rem;\
+            font-weight: 600;\
+            color: var(--emerald-deep);\
+        \}\
+\
+        .progress-track \{\
+            width: 90px;\
+            height: 7px;\
+            background: var(--bg-sage-tint);\
+            border-radius: 999px;\
+            overflow: hidden;\
+        \}\
+\
+        .progress-fill \{\
+            height: 100%;\
+            background: linear-gradient(90deg, var(--emerald-soft), var(--emerald-deep));\
+            width: 0%;\
+            transition: width 0.4s ease;\
+        \}\
+\
+        .btn-outline \{\
+            background: var(--bg-paper);\
+            color: var(--emerald-deep);\
+            border: 1.5px solid var(--emerald-deep);\
+            border-radius: 999px;\
+            padding: 0.4rem 0.9rem;\
+            font-size: 0.82rem;\
+            font-weight: 600;\
+            cursor: pointer;\
+            transition: all 0.2s ease;\
+            font-family: var(--font-sans);\
+        \}\
+\
+        .btn-outline:hover \{\
+            background: var(--emerald-deep);\
+            color: #ffffff;\
+        \}\
+\
+        /* ==========================================================================\
+           MAIN CONTAINER & HEARTFELT LETTER CARD\
+           ========================================================================== */\
+        .container \{\
+            max-width: 960px;\
+            margin: 0 auto;\
+            padding: 2rem 1.25rem 4rem;\
+        \}\
+\
+        .letter-card \{\
+            background: var(--bg-paper);\
+            border: 1px solid var(--bronze-border);\
+            border-left: 5px solid var(--bronze-accent);\
+            border-radius: var(--radius-lg);\
+            padding: 2rem 2.25rem;\
+            box-shadow: var(--shadow-card);\
+            margin-bottom: 2rem;\
+            position: relative;\
+        \}\
+\
+        .letter-eyebrow \{\
+            text-transform: uppercase;\
+            letter-spacing: 0.12em;\
+            font-size: 0.75rem;\
+            font-weight: 700;\
+            color: var(--bronze-accent);\
+            margin-bottom: 0.5rem;\
+        \}\
+\
+        .letter-heading \{\
+            font-family: var(--font-serif);\
+            font-size: clamp(1.65rem, 3.2vw, 2.25rem);\
+            color: var(--emerald-deep);\
+            line-height: 1.25;\
+            margin-bottom: 1rem;\
+        \}\
+\
+        .letter-body p \{\
+            font-size: 1rem;\
+            color: var(--text-ink);\
+            margin-bottom: 0.9rem;\
+            max-width: 74ch;\
+        \}\
+\
+        .letter-body p:last-child \{\
+            margin-bottom: 0;\
+        \}\
+\
+        .letter-signoff \{\
+            margin-top: 1.15rem;\
+            font-family: var(--font-serif);\
+            font-style: italic;\
+            font-size: 1.08rem;\
+            color: var(--emerald-mid);\
+            font-weight: 600;\
+        \}\
+\
+        /* ==========================================================================\
+           NAVIGATION & MODE CONTROLS\
+           ========================================================================== */\
+        .controls-bar \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            align-items: center;\
+            justify-content: space-between;\
+            gap: 1rem;\
+            margin-bottom: 1.75rem;\
+            background: var(--bg-paper);\
+            padding: 1rem 1.25rem;\
+            border-radius: var(--radius-md);\
+            border: 1px solid var(--sage-border);\
+            box-shadow: var(--shadow-paper);\
+        \}\
+\
+        .unit-tabs \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            gap: 0.45rem;\
+        \}\
+\
+        .unit-tab \{\
+            background: var(--bg-sage-tint);\
+            color: var(--emerald-deep);\
+            border: 1px solid transparent;\
+            border-radius: var(--radius-sm);\
+            padding: 0.48rem 0.85rem;\
+            font-size: 0.84rem;\
+            font-weight: 600;\
+            cursor: pointer;\
+            transition: all 0.2s ease;\
+            font-family: var(--font-sans);\
+        \}\
+\
+        .unit-tab:hover \{\
+            border-color: var(--emerald-soft);\
+        \}\
+\
+        .unit-tab.active \{\
+            background: var(--emerald-deep);\
+            color: #ffffff;\
+        \}\
+\
+        .mode-actions \{\
+            display: flex;\
+            gap: 0.5rem;\
+            flex-wrap: wrap;\
+        \}\
+\
+        .btn-bronze \{\
+            background: var(--bronze-accent);\
+            color: #ffffff;\
+            border: none;\
+            border-radius: var(--radius-sm);\
+            padding: 0.52rem 1rem;\
+            font-size: 0.84rem;\
+            font-weight: 600;\
+            cursor: pointer;\
+            transition: background 0.2s ease;\
+            font-family: var(--font-sans);\
+        \}\
+\
+        .btn-bronze:hover \{\
+            background: #805522;\
+        \}\
+\
+        /* ==========================================================================\
+           UNIT SECTION & GOLDEN RULES NOTEBOOK CARDS\
+           ========================================================================== */\
+        .unit-section \{\
+            margin-bottom: 3rem;\
+            scroll-margin-top: 85px;\
+        \}\
+\
+        .unit-header \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            align-items: baseline;\
+            justify-content: space-between;\
+            gap: 0.75rem;\
+            margin-bottom: 1rem;\
+            padding-bottom: 0.6rem;\
+            border-bottom: 2px solid var(--emerald-deep);\
+        \}\
+\
+        .unit-header h2 \{\
+            font-family: var(--font-serif);\
+            font-size: 1.55rem;\
+            color: var(--emerald-deep);\
+        \}\
+\
+        .unit-standard-tag \{\
+            font-size: 0.8rem;\
+            font-weight: 600;\
+            color: var(--bronze-accent);\
+            background: var(--bronze-light);\
+            padding: 0.25rem 0.7rem;\
+            border-radius: 999px;\
+            border: 1px solid var(--bronze-border);\
+        \}\
+\
+        .guidelines-card \{\
+            background: var(--bg-paper);\
+            border: 1px solid var(--sage-border);\
+            border-radius: var(--radius-lg);\
+            padding: 1.65rem 1.85rem;\
+            box-shadow: var(--shadow-paper);\
+            margin-bottom: 1.5rem;\
+        \}\
+\
+        .guidelines-top \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            align-items: center;\
+            justify-content: space-between;\
+            gap: 0.75rem;\
+            margin-bottom: 1.15rem;\
+        \}\
+\
+        .guidelines-title \{\
+            font-family: var(--font-serif);\
+            font-size: 1.2rem;\
+            font-weight: 700;\
+            color: var(--emerald-deep);\
+            display: flex;\
+            align-items: center;\
+            gap: 0.5rem;\
+        \}\
+\
+        .notebook-btn \{\
+            display: inline-flex;\
+            align-items: center;\
+            gap: 0.4rem;\
+            padding: 0.42rem 0.85rem;\
+            border-radius: 999px;\
+            font-size: 0.82rem;\
+            font-weight: 600;\
+            cursor: pointer;\
+            border: 1.5px solid var(--sage-border);\
+            background: var(--bg-sage-tint);\
+            color: var(--emerald-deep);\
+            transition: all 0.2s ease;\
+            font-family: var(--font-sans);\
+        \}\
+\
+        .notebook-btn.checked \{\
+            background: var(--emerald-deep);\
+            color: #ffffff;\
+            border-color: var(--emerald-deep);\
+        \}\
+\
+        .rules-grid \{\
+            display: grid;\
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\
+            gap: 1rem;\
+        \}\
+\
+        .rule-box \{\
+            background: var(--bg-parchment);\
+            border: 1px solid #e5dfd5;\
+            border-radius: var(--radius-md);\
+            padding: 1.05rem 1.15rem;\
+        \}\
+\
+        .rule-hook \{\
+            display: inline-block;\
+            font-size: 0.74rem;\
+            font-weight: 700;\
+            text-transform: uppercase;\
+            letter-spacing: 0.06em;\
+            color: var(--bronze-accent);\
+            background: var(--bronze-light);\
+            padding: 0.18rem 0.55rem;\
+            border-radius: 6px;\
+            margin-bottom: 0.45rem;\
+        \}\
+\
+        .rule-box h4 \{\
+            font-size: 0.98rem;\
+            color: var(--emerald-deep);\
+            margin-bottom: 0.4rem;\
+        \}\
+\
+        .rule-box p, .rule-box ol \{\
+            font-size: 0.9rem;\
+            color: var(--text-ink);\
+        \}\
+\
+        .rule-box ol \{\
+            padding-left: 1.2rem;\
+            margin-top: 0.35rem;\
+        \}\
+\
+        .rule-box li \{\
+            margin-bottom: 0.25rem;\
+        \}\
+\
+        /* ==========================================================================\
+           INTERACTIVE PRACTICE PROBLEM CARDS\
+           ========================================================================== */\
+        .practice-list \{\
+            display: flex;\
+            flex-direction: column;\
+            gap: 1.25rem;\
+        \}\
+\
+        .problem-card \{\
+            background: var(--bg-paper);\
+            border: 1.5px solid var(--sage-border);\
+            border-radius: var(--radius-lg);\
+            padding: 1.55rem 1.75rem;\
+            box-shadow: var(--shadow-paper);\
+            transition: border-color 0.25s ease;\
+        \}\
+\
+        .problem-card.mastered \{\
+            border-color: var(--success-border);\
+        \}\
+\
+        .problem-meta \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            align-items: center;\
+            justify-content: space-between;\
+            gap: 0.5rem;\
+            margin-bottom: 0.75rem;\
+        \}\
+\
+        .problem-badge \{\
+            font-size: 0.78rem;\
+            font-weight: 700;\
+            color: var(--emerald-mid);\
+            background: var(--bg-sage-tint);\
+            padding: 0.22rem 0.65rem;\
+            border-radius: 6px;\
+        \}\
+\
+        .mastery-status \{\
+            font-size: 0.8rem;\
+            font-weight: 700;\
+            color: var(--text-muted);\
+        \}\
+\
+        .mastery-status.done \{\
+            color: var(--success-text);\
+        \}\
+\
+        .problem-question \{\
+            font-size: 1.03rem;\
+            font-weight: 600;\
+            color: var(--text-ink);\
+            margin-bottom: 0.5rem;\
+        \}\
+\
+        /* Gentle Nudge Hint */\
+        .nudge-row \{\
+            margin-bottom: 0.9rem;\
+        \}\
+\
+        .nudge-btn \{\
+            background: none;\
+            border: none;\
+            color: var(--bronze-accent);\
+            font-size: 0.84rem;\
+            font-weight: 600;\
+            cursor: pointer;\
+            display: inline-flex;\
+            align-items: center;\
+            gap: 0.35rem;\
+            padding: 0.2rem 0;\
+            font-family: var(--font-sans);\
+        \}\
+\
+        .nudge-btn:hover \{\
+            text-decoration: underline;\
+        \}\
+\
+        .nudge-box \{\
+            display: none;\
+            background: var(--bg-warm-tint);\
+            border-left: 3px solid var(--bronze-accent);\
+            padding: 0.65rem 0.9rem;\
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;\
+            font-size: 0.88rem;\
+            color: var(--gentle-text);\
+            margin-top: 0.45rem;\
+        \}\
+\
+        .nudge-box.open \{\
+            display: block;\
+        \}\
+\
+        /* Multiple Choice Options */\
+        .options-grid \{\
+            display: grid;\
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\
+            gap: 0.65rem;\
+            margin-top: 0.75rem;\
+        \}\
+\
+        .option-btn \{\
+            text-align: left;\
+            background: var(--bg-parchment);\
+            border: 1.5px solid #dcd5c9;\
+            border-radius: var(--radius-sm);\
+            padding: 0.75rem 1rem;\
+            font-size: 0.95rem;\
+            color: var(--text-ink);\
+            cursor: pointer;\
+            transition: all 0.18s ease;\
+            font-family: var(--font-sans);\
+            display: flex;\
+            align-items: center;\
+            gap: 0.6rem;\
+        \}\
+\
+        .option-btn:hover:not(:disabled) \{\
+            border-color: var(--emerald-mid);\
+            background: var(--bg-sage-tint);\
+            transform: translateY(-1px);\
+        \}\
+\
+        .option-btn:disabled \{\
+            cursor: default;\
+        \}\
+\
+        .option-btn.selected-right \{\
+            background: var(--success-bg);\
+            border-color: var(--success-border);\
+            color: var(--success-text);\
+            font-weight: 600;\
+        \}\
+\
+        .option-btn.selected-wrong \{\
+            background: var(--gentle-bg);\
+            border-color: var(--gentle-border);\
+            color: var(--gentle-text);\
+        \}\
+\
+        .option-letter \{\
+            display: inline-flex;\
+            align-items: center;\
+            justify-content: center;\
+            width: 24px;\
+            height: 24px;\
+            border-radius: 50%;\
+            background: var(--bg-paper);\
+            border: 1px solid #cbd5ce;\
+            font-size: 0.78rem;\
+            font-weight: 700;\
+            flex-shrink: 0;\
+        \}\
+\
+        /* Free-Response / Step-Check Input */\
+        .input-row \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            gap: 0.6rem;\
+            align-items: center;\
+            margin-top: 0.75rem;\
+        \}\
+\
+        .math-input \{\
+            padding: 0.65rem 0.9rem;\
+            border: 1.5px solid #cbd5ce;\
+            border-radius: var(--radius-sm);\
+            font-size: 1rem;\
+            font-family: var(--font-sans);\
+            min-width: 200px;\
+            background: var(--bg-parchment);\
+            color: var(--text-ink);\
+        \}\
+\
+        .math-input:focus \{\
+            outline: none;\
+            border-color: var(--emerald-deep);\
+            background: #ffffff;\
+        \}\
+\
+        .btn-check \{\
+            background: var(--emerald-deep);\
+            color: #ffffff;\
+            border: none;\
+            border-radius: var(--radius-sm);\
+            padding: 0.68rem 1.2rem;\
+            font-size: 0.9rem;\
+            font-weight: 600;\
+            cursor: pointer;\
+            font-family: var(--font-sans);\
+            transition: background 0.2s ease;\
+        \}\
+\
+        .btn-check:hover \{\
+            background: var(--emerald-mid);\
+        \}\
+\
+        /* ==========================================================================\
+           HEARTFELT FEEDBACK PANELS (RIGHT & WRONG COACHING)\
+           ========================================================================== */\
+        .feedback-panel \{\
+            display: none;\
+            margin-top: 1.1rem;\
+            border-radius: var(--radius-md);\
+            padding: 1.15rem 1.3rem;\
+            animation: fadeIn 0.25s ease;\
+        \}\
+\
+        @keyframes fadeIn \{\
+            from \{ opacity: 0; transform: translateY(4px); \}\
+            to \{ opacity: 1; transform: translateY(0); \}\
+        \}\
+\
+        .feedback-panel.right \{\
+            display: block;\
+            background: var(--success-bg);\
+            border: 1px solid var(--success-border);\
+            color: var(--success-text);\
+        \}\
+\
+        .feedback-panel.wrong \{\
+            display: block;\
+            background: var(--gentle-bg);\
+            border: 1px solid var(--gentle-border);\
+            color: var(--gentle-text);\
+        \}\
+\
+        .feedback-header \{\
+            font-family: var(--font-serif);\
+            font-size: 1.12rem;\
+            font-weight: 700;\
+            margin-bottom: 0.45rem;\
+            display: flex;\
+            align-items: center;\
+            gap: 0.45rem;\
+        \}\
+\
+        .feedback-body p \{\
+            font-size: 0.93rem;\
+            margin-bottom: 0.55rem;\
+            color: var(--text-ink);\
+        \}\
+\
+        .step-walkthrough \{\
+            background: rgba(255, 255, 255, 0.78);\
+            border-radius: var(--radius-sm);\
+            padding: 0.8rem 1rem;\
+            margin-top: 0.6rem;\
+            font-size: 0.9rem;\
+            color: var(--text-ink);\
+            border: 1px solid rgba(0, 0, 0, 0.06);\
+        \}\
+\
+        .step-walkthrough strong \{\
+            color: var(--emerald-deep);\
+        \}\
+\
+        .try-again-btn \{\
+            margin-top: 0.85rem;\
+            background: var(--bronze-accent);\
+            color: #ffffff;\
+            border: none;\
+            border-radius: var(--radius-sm);\
+            padding: 0.5rem 1rem;\
+            font-size: 0.85rem;\
+            font-weight: 600;\
+            cursor: pointer;\
+            font-family: var(--font-sans);\
+        \}\
+\
+        .try-again-btn:hover \{\
+            background: #7d5320;\
+        \}\
+\
+        /* ==========================================================================\
+           GUIDED PRACTICE OVERLAY / FOCUS BANNER\
+           ========================================================================== */\
+        .guided-banner \{\
+            display: none;\
+            background: var(--emerald-deep);\
+            color: #ffffff;\
+            border-radius: var(--radius-md);\
+            padding: 1.1rem 1.4rem;\
+            margin-bottom: 1.5rem;\
+            align-items: center;\
+            justify-content: space-between;\
+            flex-wrap: wrap;\
+            gap: 0.85rem;\
+        \}\
+\
+        .guided-banner.active \{\
+            display: flex;\
+        \}\
+\
+        .guided-banner p \{\
+            font-size: 0.92rem;\
+            color: #e4efe9;\
+        \}\
+\
+        .guided-nav-btns \{\
+            display: flex;\
+            gap: 0.5rem;\
+        \}\
+\
+        .btn-light \{\
+            background: #ffffff;\
+            color: var(--emerald-deep);\
+            border: none;\
+            border-radius: var(--radius-sm);\
+            padding: 0.45rem 0.9rem;\
+            font-size: 0.84rem;\
+            font-weight: 700;\
+            cursor: pointer;\
+        \}\
+\
+        /* ==========================================================================\
+           END-OF-GUIDE REFLECTION & ENCOURAGEMENT CARD\
+           ========================================================================== */\
+        .reflection-card \{\
+            background: var(--bg-paper);\
+            border: 1.5px solid var(--emerald-deep);\
+            border-radius: var(--radius-lg);\
+            padding: 2rem 2.25rem;\
+            box-shadow: var(--shadow-card);\
+            margin-top: 2.5rem;\
+        \}\
+\
+        .reflection-card h2 \{\
+            font-family: var(--font-serif);\
+            font-size: 1.65rem;\
+            color: var(--emerald-deep);\
+            margin-bottom: 0.6rem;\
+        \}\
+\
+        .summary-columns \{\
+            display: grid;\
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\
+            gap: 1.1rem;\
+            margin: 1.25rem 0 1.5rem;\
+        \}\
+\
+        .summary-box \{\
+            background: var(--bg-sage-tint);\
+            border: 1px solid var(--sage-border);\
+            border-radius: var(--radius-md);\
+            padding: 1.1rem 1.25rem;\
+        \}\
+\
+        .summary-box.review-box \{\
+            background: var(--bg-warm-tint);\
+            border-color: var(--bronze-border);\
+        \}\
+\
+        .summary-box h3 \{\
+            font-size: 0.95rem;\
+            color: var(--emerald-deep);\
+            margin-bottom: 0.5rem;\
+        \}\
+\
+        .summary-box.review-box h3 \{\
+            color: var(--bronze-accent);\
+        \}\
+\
+        .summary-list \{\
+            list-style: none;\
+            font-size: 0.88rem;\
+        \}\
+\
+        .summary-list li \{\
+            padding: 0.25rem 0;\
+            display: flex;\
+            align-items: center;\
+            gap: 0.45rem;\
+        \}\
+\
+        .closing-note \{\
+            background: var(--bg-parchment);\
+            border-left: 4px solid var(--emerald-deep);\
+            padding: 1.1rem 1.35rem;\
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;\
+            font-size: 0.98rem;\
+            color: var(--text-ink);\
+        \}\
+\
+        /* ==========================================================================\
+           CLEAN PRINT / STUDY SHEET VIEW\
+           ========================================================================== */\
+        body.study-sheet-mode .practice-list,\
+        body.study-sheet-mode .controls-bar,\
+        body.study-sheet-mode .guided-banner,\
+        body.study-sheet-mode .notebook-btn \{\
+            display: none !important;\
+        \}\
+\
+        body.study-sheet-mode .unit-section \{\
+            display: block !important;\
+            margin-bottom: 1.75rem;\
+        \}\
+\
+        @media print \{\
+            .top-bar, .controls-bar, .practice-list, .guided-banner, .notebook-btn \{\
+                display: none !important;\
+            \}\
+            body \{\
+                background: #ffffff;\
+            \}\
+            .letter-card, .guidelines-card, .reflection-card \{\
+                box-shadow: none;\
+                border: 1px solid #cccccc;\
+            \}\
+        \}\
+\
+        @media (max-width: 640px) \{\
+            .letter-card, .guidelines-card, .problem-card, .reflection-card \{\
+                padding: 1.25rem;\
+            \}\
+            .options-grid \{\
+                grid-template-columns: 1fr;\
+            \}\
+        \}\
+    </style>\
+</head>\
+<body>\
+\
+    <!-- Sticky Personal Progress Header -->\
+    <header class="top-bar">\
+        <div class="top-bar-inner">\
+            <div class="brand-title">\
+                <span>\uc0\u55356 \u57151 </span>\
+                <span>Braylon\'92s Algebra II Study Notebook</span>\
+            </div>\
+            <div class="progress-cluster">\
+                <div class="progress-pill" title="Golden Rule Notes Reviewed">\
+                    <span>Notes: <strong id="notesCount">0/5</strong></span>\
+                </div>\
+                <div class="progress-pill" title="Practice Problems Mastered">\
+                    <span>Mastered: <strong id="masteredCount">0/18</strong></span>\
+                    <div class="progress-track">\
+                        <div class="progress-fill" id="progressBarFill"></div>\
+                    </div>\
+                </div>\
+                <button class="btn-outline" id="sheetToggleBtn" onclick="toggleStudySheetMode()">\
+                    Clean Study Sheet View\
+                </button>\
+            </div>\
+        </div>\
+    </header>\
+\
+    <main class="container">\
+\
+        <!-- Heartfelt Personal Opening Note -->\
+        <section class="letter-card" aria-label="Personal Note for Braylon">\
+            <div class="letter-eyebrow">A Personal Study Guide Built Just For You</div>\
+            <h1 class="letter-heading">For Braylon,</h1>\
+            <div class="letter-body">\
+                <p>\
+                    You mean the most to me, and I want to show that, so I will in every way I can.\
+                </p>\
+                <p>\
+                    I made a study guide for you and the work I helped you with, and threw in some extras to test ya. If you miss one it should explain exactly why you missed it and how to fix it. I also left you some golden rules so, use them please\
+                </p>\
+            </div>\
+            <div class="letter-signoff">Seu melhor amigo, Raf</div>\
+        </section>\
+\
+        <!-- Unit Roadmap & Study Mode Bar -->\
+        <nav class="controls-bar" aria-label="Unit Filter and Practice Mode">\
+            <div class="unit-tabs" id="unitTabs">\
+                <button class="unit-tab active" data-unit="all" onclick="filterUnit('all')">All 5 Units</button>\
+                <button class="unit-tab" data-unit="1" onclick="filterUnit('1')">1. Polynomials</button>\
+                <button class="unit-tab" data-unit="2" onclick="filterUnit('2')">2. Rationals</button>\
+                <button class="unit-tab" data-unit="3" onclick="filterUnit('3')">3. Radicals</button>\
+                <button class="unit-tab" data-unit="4" onclick="filterUnit('4')">4. Exp &amp; Logs</button>\
+                <button class="unit-tab" data-unit="5" onclick="filterUnit('5')">5. Conics &amp; Series</button>\
+            </div>\
+            <div class="mode-actions">\
+                <button class="btn-bronze" id="guidedModeBtn" onclick="toggleGuidedPractice()">\
+                    Start Guided Practice (1-by-1)\
+                </button>\
+            </div>\
+        </nav>\
+\
+        <!-- Guided Practice Session Banner -->\
+        <div class="guided-banner" id="guidedBanner">\
+            <div>\
+                <strong id="guidedTitle">Guided Practice: Question 1 of 18</strong>\
+                <p id="guidedSub">Focus on one problem at a time. Master it or step through the coaching note before moving on.</p>\
+            </div>\
+            <div class="guided-nav-btns">\
+                <button class="btn-light" onclick="stepGuided(-1)">\uc0\u8592  Previous</button>\
+                <button class="btn-light" onclick="stepGuided(1)">Next \uc0\u8594 </button>\
+                <button class="btn-outline" style="color:#fff; border-color:#fff;" onclick="toggleGuidedPractice()">Exit Guided View</button>\
+            </div>\
+        </div>\
+\
+        <!-- Dynamic Study Guide Container -->\
+        <div id="studyContent"></div>\
+\
+        <!-- End-of-Guide Encouragement & Mastery Reflection Card -->\
+        <section class="reflection-card" aria-label="Mastery Summary and Encouragement">\
+            <h2>Your Algebra II Readiness Check-In</h2>\
+            <p style="color: var(--text-muted); font-size: 0.95rem;">\
+                Here is a live snapshot of what you\'92ve locked down so far and any concepts worth one quick extra glance before your test.\
+            </p>\
+\
+            <div class="summary-columns">\
+                <div class="summary-box">\
+                    <h3>\uc0\u10003  Standards You\'92ve Mastered (<span id="masteredSummaryCount">0</span>)</h3>\
+                    <ul class="summary-list" id="masteredSkillsList">\
+                        <li style="color: var(--text-muted); font-style: italic;">Complete any practice problem above to see your mastered skills appear here!</li>\
+                    </ul>\
+                </div>\
+                <div class="summary-box review-box">\
+                    <h3>\uc0\u8635  Review One More Time (<span id="reviewSummaryCount">0</span>)</h3>\
+                    <ul class="summary-list" id="reviewSkillsList">\
+                        <li style="color: var(--text-muted); font-style: italic;">Nothing flagged yet\'97any missed question will gently park here until you retry and master it.</li>\
+                    </ul>\
+                </div>\
+            </div>\
+\
+            <div class="closing-note">\
+                <strong>A Quick Word Before Test Day:</strong> When you sit down with your test, trust your preparation. Check for extraneous roots on radical and log equations, watch your opposite signs inside parentheses on circles and vertex-form parabolas, and take ten seconds to verify your arithmetic. You are sharp, prepared, and more than ready for this.\
+            </div>\
+        </section>\
+\
+    </main>\
+\
+    <script>\
+        /* ==========================================================================\
+           CURRICULUM DATA: 5 UNITS, GOLDEN RULES & 18 HEARTFELT PRACTICE PROBLEMS\
+           ========================================================================== */\
+        const UNITS_DATA = [\
+            \{\
+                id: "1",\
+                title: "Unit 1: Polynomials & Factoring",\
+                standard: "Standards: Factoring Cubes, Remainder Theorem, End Behavior & Complex Roots",\
+                rules: [\
+                    \{\
+                        hook: "Memory Hook: SOAP",\
+                        title: "Sum & Difference of Cubes",\
+                        body: `Rewrite both terms as cubes (<span class="math">a\'b3 \'b1 b\'b3</span>), then build the binomial and trinomial using <strong>S</strong>ame, <strong>O</strong>pposite, <strong>A</strong>lways <strong>P</strong>ositive:\
+                        <ol>\
+                            <li><span class="math">a\'b3 - b\'b3 = (a - b)(a\'b2 + ab + b\'b2)</span></li>\
+                            <li><span class="math">a\'b3 + b\'b3 = (a + b)(a\'b2 - ab + b\'b2)</span></li>\
+                            <li>Notice the middle term is just <span class="math">ab</span>\'97not <span class="math">2ab</span>!</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Shortcut Rule",\
+                        title: "The Remainder Theorem",\
+                        body: `When a polynomial <span class="math">P(x)</span> is divided by <span class="math">(x - c)</span>, you don\'92t need long division to find the remainder:\
+                        <ol>\
+                            <li>Flip the sign inside <span class="math">(x - c)</span> to get <span class="math">c</span>.</li>\
+                            <li>Plug <span class="math">c</span> straight into <span class="math">P(c)</span>.</li>\
+                            <li>If <span class="math">P(c) = 0</span>, then <span class="math">(x - c)</span> is an exact factor!</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Leading Term Test",\
+                        title: "End Behavior & Complex Conjugates",\
+                        body: `Look only at the highest-degree term <span class="math">a\'b7x\uc0\u8319 </span>:\
+                        <ol>\
+                            <li><strong>Even <span class="math">n</span>:</strong> Both ends match (<span class="math">a &gt; 0</span> both up; <span class="math">a &lt; 0</span> both down).</li>\
+                            <li><strong>Odd <span class="math">n</span>:</strong> Ends go opposite ways (<span class="math">a &lt; 0</span> rises left, falls right).</li>\
+                            <li><strong>Conjugate Pairs:</strong> If <span class="math">a + bi</span> is a zero, <span class="math">a - bi</span> is guaranteed to be a zero too.</li>\
+                        </ol>`\
+                    \}\
+                ]\
+            \},\
+            \{\
+                id: "2",\
+                title: "Unit 2: Rational Expressions & Equations",\
+                standard: "Standards: Simplifying, Holes vs. Vertical Asymptotes, Horizontal Asymptotes & Clearing LCD",\
+                rules: [\
+                    \{\
+                        hook: "Factor First, Cancel Second",\
+                        title: "Holes vs. Vertical Asymptotes",\
+                        body: `Always factor numerator and denominator completely before setting the denominator to zero:\
+                        <ol>\
+                            <li><strong>Canceled factor <span class="math">(x - c)</span>:</strong> Creates a <strong>hole</strong> (removable discontinuity) at <span class="math">x = c</span>. Plug <span class="math">c</span> into the simplified function for its <span class="math">y</span>-value.</li>\
+                            <li><strong>Leftover denominator factor:</strong> Creates a <strong>vertical asymptote</strong>.</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Degree Comparison",\
+                        title: "Horizontal Asymptote Rules",\
+                        body: `Compare the highest degree of the numerator (<span class="math">N</span>) and denominator (<span class="math">D</span>):\
+                        <ol>\
+                            <li><strong>Bottom-Heavy (<span class="math">N &lt; D</span>):</strong> <span class="math">y = 0</span></li>\
+                            <li><strong>Equal Degrees (<span class="math">N = D</span>):</strong> Ratio of leading coefficients</li>\
+                            <li><strong>Top-Heavy (<span class="math">N &gt; D</span>):</strong> No horizontal asymptote</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Multiply by the LCD",\
+                        title: "Solving Rational Equations",\
+                        body: `Clear every fraction in one clean move:\
+                        <ol>\
+                            <li>Note the restricted <span class="math">x</span>-values that make any denominator <span class="math">0</span>.</li>\
+                            <li>Multiply every term on both sides by the LCD.</li>\
+                            <li>Check your final answer against your restricted list!</li>\
+                        </ol>`\
+                    \}\
+                ]\
+            \},\
+            \{\
+                id: "3",\
+                title: "Unit 3: Radicals & Rational Exponents",\
+                standard: "Standards: Fractional Exponents, Simplifying Variable Radicals, Conjugates & Extraneous Roots",\
+                rules: [\
+                    \{\
+                        hook: "Power Over Root",\
+                        title: "Fractional Exponents",\
+                        body: `In <span class="math">a<sup>m/n</sup></span>, the numerator <span class="math">m</span> is the power and the denominator <span class="math">n</span> is the root:\
+                        <ol>\
+                            <li>Always take the <strong>root first</strong> to keep numbers small: <span class="math">a<sup>m/n</sup> = (\uc0\u8319 \u8730 a)<sup>m</sup></span>.</li>\
+                            <li>Example: <span class="math">27<sup>2/3</sup> = (\uc0\u8731 27)\'b2 = 3\'b2 = 9</span>.</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Pairs Escape the House",\
+                        title: "Simplifying Square Roots & Conjugates",\
+                        body: `To simplify <span class="math">\uc0\u8730 (72x\u8309 y\u8308 )</span>, split into largest perfect squares (<span class="math">36\'b72\'b7x\u8308 \'b7x\'b7y\u8308 </span>) and pull square roots outside.\
+                        <ol>\
+                            <li>To rationalize <span class="math"><span class="frac"><span>c</span><span>\uc0\u8730 a - b</span></span></span>, multiply top and bottom by the conjugate <span class="math">(\u8730 a + b)</span>.</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Mandatory Final Check",\
+                        title: "Isolate, Square & Check Extraneous Roots",\
+                        body: `Squaring both sides of an equation can invent fake ("extraneous") solutions:\
+                        <ol>\
+                            <li>Isolate the radical on one side first.</li>\
+                            <li>Square both sides (remembering <span class="math">(x + 1)\'b2 = x\'b2 + 2x + 1</span>!).</li>\
+                            <li>Plug every solution back into the <strong>original</strong> equation. A principal square root can never equal a negative number!</li>\
+                        </ol>`\
+                    \}\
+                ]\
+            \},\
+            \{\
+                id: "4",\
+                title: "Unit 4: Exponential & Logarithmic Functions",\
+                standard: "Standards: Evaluating Logs, Product/Quotient/Power Rules, Exponential Equations & Inverses",\
+                rules: [\
+                    \{\
+                        hook: "Logs Are Exponents",\
+                        title: "Converting Between Log & Exponential Form",\
+                        body: `<span class="math">log<sub>b</sub>(y) = x</span> asks one simple question: <em>"Base <span class="math">b</span> raised to what power gives <span class="math">y</span>?"</em>\
+                        <ol>\
+                            <li>Switch forms cleanly: <span class="math">b<sup>x</sup> = y</span>.</li>\
+                            <li>Example: <span class="math">log\uc0\u8322 (32) = 5</span> because <span class="math">2\u8309  = 32</span>.</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Expand & Condense",\
+                        title: "The Three Log Properties",\
+                        body: `Logs turn multiplication/division into addition/subtraction:\
+                        <ol>\
+                            <li><strong>Product:</strong> <span class="math">log(AB) = log A + log B</span></li>\
+                            <li><strong>Quotient:</strong> <span class="math">log(A/B) = log A - log B</span></li>\
+                            <li><strong>Power:</strong> <span class="math">log(A<sup>k</sup>) = k\'b7log A</span></li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Swap x and y",\
+                        title: "Solving Equations & Finding Inverses",\
+                        body: `To solve exponential equations like <span class="math">4<sup>2x-1</sup> = 8<sup>x+2</sup></span>, rewrite both sides with a common base (<span class="math">2</span>) and set exponents equal.\
+                        <ol>\
+                            <li>To find <span class="math">f\uc0\u8315 \'b9(x)</span>: swap <span class="math">x</span> and <span class="math">y</span>, isolate the exponential/log term, and switch forms.</li>\
+                            <li>Remember: arguments inside a log must stay strictly positive (<span class="math">&gt; 0</span>)!</li>\
+                        </ol>`\
+                    \}\
+                ]\
+            \},\
+            \{\
+                id: "5",\
+                title: "Unit 5: Conics, Sequences & Series",\
+                standard: "Standards: Circles, Vertex-Form Parabolas, Hyperbolas, Arithmetic Sequences & Infinite Geometric Series",\
+                rules: [\
+                    \{\
+                        hook: "Opposite Signs Inside!",\
+                        title: "Circles & Parabolas",\
+                        body: `Watch the signs paired with <span class="math">x</span> and <span class="math">y</span>:\
+                        <ol>\
+                            <li><strong>Circle:</strong> <span class="math">(x - h)\'b2 + (y - k)\'b2 = r\'b2</span> has center <span class="math">(h, k)</span> and radius <span class="math">r = \uc0\u8730 (r\'b2)</span>.</li>\
+                            <li><strong>Parabola:</strong> <span class="math">y = a(x - h)\'b2 + k</span> has vertex <span class="math">(h, k)</span>.</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Check the Positive Term",\
+                        title: "Hyperbola Orientation",\
+                        body: `In standard hyperbola form, subtraction separates the two fractions:\
+                        <ol>\
+                            <li>If <span class="math"><span class="frac"><span>x\'b2</span><span>a\'b2</span></span></span> comes first (positive), the transverse axis is <strong>horizontal</strong> (opens left/right).</li>\
+                            <li>If <span class="math"><span class="frac"><span>y\'b2</span><span>a\'b2</span></span></span> comes first (positive), it is <strong>vertical</strong> (opens up/down).</li>\
+                        </ol>`\
+                    \},\
+                    \{\
+                        hook: "Two Core Formulas",\
+                        title: "Arithmetic Sequences & Infinite Series",\
+                        body: `Identify whether you are adding a constant difference <span class="math">d</span> or multiplying by a common ratio <span class="math">r</span>:\
+                        <ol>\
+                            <li><strong>Arithmetic <span class="math">n</span>th term:</strong> <span class="math">a<sub>n</sub> = a\uc0\u8321  + (n - 1)d</span></li>\
+                            <li><strong>Infinite Geometric Sum (when <span class="math">|r| &lt; 1</span>):</strong> <span class="math">S = <span class="frac"><span>a\uc0\u8321 </span><span>1 - r</span></span></span></li>\
+                        </ol>`\
+                    \}\
+                ]\
+            \}\
+        ];\
+\
+        const QUESTIONS_DATA = [\
+            // UNIT 1\
+            \{\
+                id: "q1",\
+                unit: "1",\
+                skill: "Factoring Difference of Cubes (SOAP)",\
+                type: "mc",\
+                prompt: "Factor the cubic expression completely using the Difference of Cubes pattern:",\
+                mathDisplay: "x\'b3 - 27",\
+                nudge: "Rewrite 27 as 3\'b3, then apply SOAP: (a - b)(a\'b2 + ab + b\'b2) with a = x and b = 3.",\
+                options: [\
+                    \{\
+                        text: "(x - 3)(x\'b2 + 3x + 9)",\
+                        correct: true,\
+                        rightNote: "Spot on! You nailed every piece of SOAP: Same sign (x - 3), Opposite sign (+ 3x), Always Positive (+ 9), and you remembered the middle term is ab (3x) rather than 2ab."\
+                    \},\
+                    \{\
+                        text: "(x - 3)(x\'b2 - 3x + 9)",\
+                        correct: false,\
+                        wrongNote: "You got the binomial (x - 3) and the 9 right! The only tiny slip is the middle sign in the trinomial: by SOAP (Same, Opposite, Always Positive), since the binomial has a minus sign, the middle term needs the Opposite sign (+ 3x)."\
+                    \},\
+                    \{\
+                        text: "(x - 3)(x\'b2 + 6x + 9)",\
+                        correct: false,\
+                        wrongNote: "So close! It\'92s super common to double the middle term like when squaring a binomial, but for cubes the middle term is just a\'b7b (x \'b7 3 = 3x), not 2ab."\
+                    \},\
+                    \{\
+                        text: "(x - 3)\'b3",\
+                        correct: false,\
+                        wrongNote: "Good instinct thinking about cubes, though (x - 3)\'b3 expands to x\'b3 - 9x\'b2 + 27x - 27. For a difference of two cubes (a\'b3 - b\'b3), we use the two-part SOAP pattern: (a - b)(a\'b2 + ab + b\'b2)."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Identify a = x and b = 3 because x\'b3 - 27 = (x)\'b3 - (3)\'b3.",\
+                    "<strong>Step 2:</strong> Apply SOAP \uc0\u8594  (x - 3)(x\'b2 + (x)(3) + 3\'b2).",\
+                    "<strong>Step 3:</strong> Simplify \uc0\u8594  <strong>(x - 3)(x\'b2 + 3x + 9)</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q2",\
+                unit: "1",\
+                skill: "Remainder Theorem Evaluation",\
+                type: "input",\
+                prompt: "Use the Remainder Theorem to find the remainder when P(x) is divided by (x - 2):",\
+                mathDisplay: "P(x) = 2x\'b3 - 5x\'b2 + 3x - 7",\
+                placeholder: "Enter an integer (e.g., -5)",\
+                nudge: "By the Remainder Theorem, dividing by (x - 2) gives a remainder equal to P(2). Plug x = 2 carefully into each term.",\
+                accepted: ["-5"],\
+                rightNote: "Clean arithmetic! You flipped (x - 2) to x = 2 and evaluated 16 - 20 + 6 - 7 = -5 without a single sign slip.",\
+                wrongDiagnosis: (val) => \{\
+                    if (val === "-37" || val === "-49") \{\
+                        return "It looks like you plugged in x = -2 instead of +2! Remember: when dividing by (x - c), we use the zero of the divisor, so (x - 2) means x = +2.";\
+                    \}\
+                    if (val === "5") \{\
+                        return "You\'92ve got the exact magnitude (5), just double-check the negative sign! Let\'92s trace 16 - 20 + 6 - 7 step by step.";\
+                    \}\
+                    return "No worries\'97evaluative arithmetic with exponents has lots of moving parts. Let\'92s check each term with x = +2 so you can see where the numbers land.";\
+                \},\
+                steps: [\
+                    "<strong>Step 1:</strong> Set divisor x - 2 = 0 \uc0\u8594  plug in <strong>x = 2</strong>.",\
+                    "<strong>Step 2:</strong> P(2) = 2(2)\'b3 - 5(2)\'b2 + 3(2) - 7 = 2(8) - 5(4) + 6 - 7.",\
+                    "<strong>Step 3:</strong> 16 - 20 + 6 - 7 = -4 + 6 - 7 = <strong>-5</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q3",\
+                unit: "1",\
+                skill: "Polynomial End Behavior",\
+                type: "mc",\
+                prompt: "Which statement accurately describes the end behavior of the polynomial below?",\
+                mathDisplay: "f(x) = -3x\uc0\u8308  + 5x\'b2 - 8",\
+                nudge: "Focus only on the leading term -3x\uc0\u8308 : check whether the degree (4) is even or odd, and whether the leading coefficient (-3) is positive or negative.",\
+                options: [\
+                    \{\
+                        text: "Falls to the left and falls to the right (both ends down)",\
+                        correct: true,\
+                        rightNote: "Exactly right! Degree 4 is even (so both ends travel in the same direction) and the leading coefficient -3 is negative (so both ends point downward)."\
+                    \},\
+                    \{\
+                        text: "Rises to the left and rises to the right (both ends up)",\
+                        correct: false,\
+                        wrongNote: "You correctly spotted that an even degree (4) sends both ends in the same direction! Just watch the negative sign in front of -3x\uc0\u8308 \'97that negative leading coefficient flips both ends downward."\
+                    \},\
+                    \{\
+                        text: "Rises to the left and falls to the right",\
+                        correct: false,\
+                        wrongNote: "That\'92s the pattern for an odd-degree polynomial with a negative leading coefficient (like -3x\'b3). Here the highest exponent is 4 (even), which pulls both ends in the same direction."\
+                    \},\
+                    \{\
+                        text: "Falls to the left and rises to the right",\
+                        correct: false,\
+                        wrongNote: "That\'92s the pattern for an odd-degree polynomial with a positive leading coefficient (like +x\'b3). Check the highest exponent on -3x\uc0\u8308 : since 4 is even and -3 is negative, both ends go down."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Identify the leading term: <strong>-3x\uc0\u8308 </strong>.",\
+                    "<strong>Step 2:</strong> Degree = 4 (even) \uc0\u8594  both ends behave identically.",\
+                    "<strong>Step 3:</strong> Leading coefficient = -3 (negative) \uc0\u8594  <strong>both ends fall (\u8594  -\u8734 )</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q4",\
+                unit: "1",\
+                skill: "Complex Conjugate Root Theorem",\
+                type: "mc",\
+                prompt: "A polynomial with real coefficients has zeros at x = 4 and x = 2 - i. What is the remaining zero of this degree-3 polynomial?",\
+                mathDisplay: "Zeros: \{ 4,  2 - i,  ? \}",\
+                nudge: "Complex roots of polynomials with real coefficients always travel in conjugate pairs (a + bi and a - bi).",\
+                options: [\
+                    \{\
+                        text: "x = 2 + i",\
+                        correct: true,\
+                        rightNote: "Yes! By the Complex Conjugate Root Theorem, you keep the real part (2) the same and flip only the sign of the imaginary part (-i becomes +i)."\
+                    \},\
+                    \{\
+                        text: "x = -2 + i",\
+                        correct: false,\
+                        wrongNote: "Careful with the real part! A complex conjugate only flips the sign in front of the imaginary unit i\'97the real part (2) stays +2, giving 2 + i."\
+                    \},\
+                    \{\
+                        text: "x = -2 - i",\
+                        correct: false,\
+                        wrongNote: "Instead of negating the whole number, keep the real part (2) untouched and flip only the imaginary sign from -i to +i."\
+                    \},\
+                    \{\
+                        text: "x = -4",\
+                        correct: false,\
+                        wrongNote: "Real zeros like x = 4 don\'92t need a opposite-sign partner, whereas non-real complex zeros (with i) always come in conjugate pairs: 2 - i and 2 + i."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Complex roots with real coefficients always appear in conjugate pairs: <span class='math'>a \'b1 bi</span>.",\
+                    "<strong>Step 2:</strong> For <span class='math'>2 - i</span>, keep 2 and flip the imaginary sign \uc0\u8594  <strong>2 + i</strong>."\
+                ]\
+            \},\
+\
+            // UNIT 2\
+            \{\
+                id: "q5",\
+                unit: "2",\
+                skill: "Simplifying Rational Expressions",\
+                type: "mc",\
+                prompt: "Simplify the rational expression completely (for x \uc0\u8800  -3, -2):",\
+                mathDisplay: "<span class='frac'><span>x\'b2 - 9</span><span>x\'b2 + 5x + 6</span></span>",\
+                nudge: "Factor the top as a difference of squares and the bottom into two binomials that multiply to 6 and add to 5.",\
+                options: [\
+                    \{\
+                        text: "<span class='frac'><span>x - 3</span><span>x + 2</span></span>",\
+                        correct: true,\
+                        rightNote: "Nicely done! You factored (x - 3)(x + 3) over (x + 3)(x + 2) and canceled the entire common factor (x + 3)."\
+                    \},\
+                    \{\
+                        text: "<span class='frac'><span>x + 3</span><span>x + 2</span></span>",\
+                        correct: false,\
+                        wrongNote: "So close\'97you factored the denominator (x + 3)(x + 2) cleanly! Check which factor cancels with x\'b2 - 9 = (x - 3)(x + 3): the (x + 3) cancels out, leaving (x - 3) on top."\
+                    \},\
+                    \{\
+                        text: "<span class='frac'><span>-9</span><span>5x + 6</span></span>",\
+                        correct: false,\
+                        wrongNote: "Watch out for that classic temptation: we can\'92t cancel individual x\'b2 terms that are added or subtracted. Factor both top and bottom into multiplied parentheses first, then cancel (x + 3)."\
+                    \},\
+                    \{\
+                        text: "<span class='frac'><span>x - 3</span><span>x - 2</span></span>",\
+                        correct: false,\
+                        wrongNote: "Check the signs in the denominator: since +5x and +6 are both positive, x\'b2 + 5x + 6 factors into (x + 3)(x + 2), leaving (x + 2) in the denominator."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Factor numerator: <span class='math'>x\'b2 - 9 = (x - 3)(x + 3)</span>.",\
+                    "<strong>Step 2:</strong> Factor denominator: <span class='math'>x\'b2 + 5x + 6 = (x + 3)(x + 2)</span>.",\
+                    "<strong>Step 3:</strong> Cancel <span class='math'>(x + 3)</span> \uc0\u8594  <strong>(x - 3) / (x + 2)</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q6",\
+                unit: "2",\
+                skill: "Holes vs. Vertical Asymptotes",\
+                type: "mc",\
+                prompt: "Identify the removable discontinuity (hole) and vertical asymptote of R(x):",\
+                mathDisplay: "R(x) = <span class='frac'><span>x - 4</span><span>x\'b2 - 16</span></span>",\
+                nudge: "Factor the denominator into (x - 4)(x + 4). Whatever cancels creates a hole; whatever stays in the denominator creates a vertical asymptote.",\
+                options: [\
+                    \{\
+                        text: "Hole at x = 4; Vertical Asymptote at x = -4",\
+                        correct: true,\
+                        rightNote: "You caught it! Because (x - 4) cancels out of the denominator, x = 4 becomes a removable hole, while the leftover (x + 4) creates a vertical asymptote at x = -4."\
+                    \},\
+                    \{\
+                        text: "Vertical Asymptotes at x = 4 and x = -4",\
+                        correct: false,\
+                        wrongNote: "That\'92s the #1 trap on rational functions! Before declaring vertical asymptotes, factor x\'b2 - 16 = (x - 4)(x + 4). Because (x - 4) cancels with the numerator, x = 4 is a hole rather than an asymptote."\
+                    \},\
+                    \{\
+                        text: "Hole at x = -4; Vertical Asymptote at x = 4",\
+                        correct: false,\
+                        wrongNote: "You\'92ve got the right two x-values (4 and -4), just swapped! Since (x - 4) is the factor that cancels with the top, x = 4 is the hole and x = -4 is the vertical asymptote."\
+                    \},\
+                    \{\
+                        text: "Hole at x = 4; No Vertical Asymptote",\
+                        correct: false,\
+                        wrongNote: "You correctly spotted the hole at x = 4! After canceling (x - 4), look at what remains in the denominator: 1 / (x + 4), which gives a vertical asymptote at x = -4."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Factor denominator: <span class='math'>R(x) = (x - 4) / [(x - 4)(x + 4)]</span>.",\
+                    "<strong>Step 2:</strong> <span class='math'>(x - 4)</span> cancels \uc0\u8594  <strong>Hole at x = 4</strong>.",\
+                    "<strong>Step 3:</strong> Simplified form <span class='math'>1 / (x + 4)</span> still has <span class='math'>x + 4</span> on bottom \uc0\u8594  <strong>Vertical Asymptote at x = -4</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q7",\
+                unit: "2",\
+                skill: "Horizontal Asymptote Degree Rules",\
+                type: "mc",\
+                prompt: "What is the horizontal asymptote of the rational function below?",\
+                mathDisplay: "f(x) = <span class='frac'><span>6x\'b2 + 1</span><span>2x\'b2 - 5x + 3</span></span>",\
+                nudge: "Compare the highest exponent in the numerator (2) with the highest exponent in the denominator (2).",\
+                options: [\
+                    \{\
+                        text: "y = 3",\
+                        correct: true,\
+                        rightNote: "Nailed it! Since the degrees are equal (both 2), you divided the leading coefficients: 6 \'f7 2 = 3."\
+                    \},\
+                    \{\
+                        text: "y = 0",\
+                        correct: false,\
+                        wrongNote: "y = 0 happens when the function is 'bottom-heavy' (denominator degree larger than numerator degree). Here both top and bottom have degree 2, so divide the leading coefficients: 6 / 2 = 3."\
+                    \},\
+                    \{\
+                        text: "y = 1/3",\
+                        correct: false,\
+                        wrongNote: "You used the right two numbers (6 and 2), just upside down! Divide numerator leading coefficient by denominator leading coefficient: 6 / 2 = 3."\
+                    \},\
+                    \{\
+                        text: "No horizontal asymptote",\
+                        correct: false,\
+                        wrongNote: "There is no horizontal asymptote only when the numerator degree is larger than the denominator degree ('top-heavy'). Since both have degree 2, y = 6/2 = 3."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Numerator degree = 2; Denominator degree = 2 (Equal Degrees).",\
+                    "<strong>Step 2:</strong> Divide leading coefficients: <span class='math'>y = 6 / 2 = 3</span> \uc0\u8594  <strong>y = 3</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q8",\
+                unit: "2",\
+                skill: "Solving Rational Equations",\
+                type: "input",\
+                prompt: "Solve the rational equation for x (enter as a fraction like 9/5 or decimal like 1.8):",\
+                mathDisplay: "<span class='frac'><span>3</span><span>x - 1</span></span> + <span class='frac'><span>2</span><span>x + 1</span></span> = <span class='frac'><span>10</span><span>x\'b2 - 1</span></span>",\
+                placeholder: "e.g., 9/5 or 1.8",\
+                nudge: "Multiply every term on both sides by the LCD, which is (x - 1)(x + 1) = x\'b2 - 1, to clear all denominators.",\
+                accepted: ["9/5", "1.8"],\
+                rightNote: "Awesome job clearing the LCD! Multiplying through gave 3(x + 1) + 2(x - 1) = 10 \uc0\u8594  5x + 1 = 10 \u8594  x = 9/5, and neither restriction (\'b11) was violated.",\
+                wrongDiagnosis: (val) => \{\
+                    if (val === "11/5" || val === "2.2") \{\
+                        return "So close! Check the +1 when combining 3(x + 1) + 2(x - 1): 3x + 3 + 2x - 2 simplifies to 5x + 1 = 10, so subtract 1 from 10 to get 5x = 9.";\
+                    \}\
+                    return "Let\'92s walk through clearing the denominators together\'97once you multiply every term by (x - 1)(x + 1), the fractions vanish into a clean linear equation.";\
+                \},\
+                steps: [\
+                    "<strong>Step 1:</strong> Multiply all terms by LCD <span class='math'>(x - 1)(x + 1)</span> (restrictions: <span class='math'>x \uc0\u8800  \'b11</span>).",\
+                    "<strong>Step 2:</strong> <span class='math'>3(x + 1) + 2(x - 1) = 10</span>.",\
+                    "<strong>Step 3:</strong> <span class='math'>3x + 3 + 2x - 2 = 10 \uc0\u8594  5x + 1 = 10 \u8594  5x = 9</span>.",\
+                    "<strong>Step 4:</strong> <strong>x = 9/5</strong> (or <strong>1.8</strong>)."\
+                ]\
+            \},\
+\
+            // UNIT 3\
+            \{\
+                id: "q9",\
+                unit: "3",\
+                skill: "Evaluating Rational Exponents",\
+                type: "input",\
+                prompt: "Evaluate the numerical expression with a fractional exponent:",\
+                mathDisplay: "27<sup>2/3</sup>",\
+                placeholder: "Enter an integer",\
+                nudge: "Use 'Power over Root': rewrite 27^(2/3) as (\uc0\u8731 27)\'b2. Take the cube root of 27 first, then square it.",\
+                accepted: ["9"],\
+                rightNote: "Clean and effortless! Taking the cube root first (\uc0\u8731 27 = 3) and then squaring (3\'b2 = 9) keeps the math small and fast.",\
+                wrongDiagnosis: (val) => \{\
+                    if (val === "18") \{\
+                        return "Careful not to multiply 27 by 2/3! A fractional exponent means root and power: the denominator 3 tells you to take the cube root (\uc0\u8731 27 = 3), and the numerator 2 tells you to square it (3\'b2 = 9).";\
+                    \}\
+                    if (val === "3") \{\
+                        return "You\'92re halfway there! 3 is the cube root of 27 (from the denominator 3). Now apply the numerator 2 by squaring 3: 3\'b2 = 9.";\
+                    \}\
+                    return "Remember 'Power over Root': the bottom number (3) is the cube root, and the top number (2) is the power. Let\'92s do the root first!";\
+                \},\
+                steps: [\
+                    "<strong>Step 1:</strong> Rewrite in radical form: <span class='math'>(\uc0\u8731 27)\'b2</span>.",\
+                    "<strong>Step 2:</strong> <span class='math'>\uc0\u8731 27 = 3</span>.",\
+                    "<strong>Step 3:</strong> <span class='math'>3\'b2 = 9</span>."\
+                ]\
+            \},\
+            \{\
+                id: "q10",\
+                unit: "3",\
+                skill: "Simplifying Radicals with Variables",\
+                type: "mc",\
+                prompt: "Simplify the radical expression completely (assume x > 0, y > 0):",\
+                mathDisplay: "\uc0\u8730 (72x\u8309 y\u8308 )",\
+                nudge: "Break 72 into 36 \'b7 2 and break x\uc0\u8309  into x\u8308  \'b7 x so you can pull out the largest perfect squares.",\
+                options: [\
+                    \{\
+                        text: "6x\'b2y\'b2\uc0\u8730 (2x)",\
+                        correct: true,\
+                        rightNote: "Textbook perfection! You pulled out \uc0\u8730 36 = 6, \u8730 (x\u8308 ) = x\'b2, and \u8730 (y\u8308 ) = y\'b2, leaving 2x safely inside."\
+                    \},\
+                    \{\
+                        text: "36x\'b2y\'b2\uc0\u8730 (2x)",\
+                        correct: false,\
+                        wrongNote: "You spotted the right split (36 \'d7 2)! Just remember to take the square root of 36 when bringing it outside the radical: \uc0\u8730 36 = 6."\
+                    \},\
+                    \{\
+                        text: "6x\uc0\u8308 y\'b2\u8730 (2x)",\
+                        correct: false,\
+                        wrongNote: "Almost! When taking the square root of an even exponent, divide the exponent by 2: \uc0\u8730 (x\u8308 ) = x\'b2 (not x\u8308 )."\
+                    \},\
+                    \{\
+                        text: "6x\'b2y\'b2\uc0\u8730 2",\
+                        correct: false,\
+                        wrongNote: "You pulled out 6x\'b2y\'b2 cleanly\'97just don\'92t leave behind that leftover x from x\uc0\u8309  = x\u8308  \'b7 x inside the square root!"\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Split into perfect squares and leftovers: <span class='math'>\uc0\u8730 (36 \'b7 2 \'b7 x\u8308  \'b7 x \'b7 y\u8308 )</span>.",\
+                    "<strong>Step 2:</strong> Take square roots of the perfect squares: <span class='math'>6 \'b7 x\'b2 \'b7 y\'b2</span>.",\
+                    "<strong>Step 3:</strong> Keep leftovers inside \uc0\u8594  <strong>6x\'b2y\'b2\u8730 (2x)</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q11",\
+                unit: "3",\
+                skill: "Rationalizing with Conjugates",\
+                type: "mc",\
+                prompt: "Rationalize the denominator and simplify completely:",\
+                mathDisplay: "<span class='frac'><span>6</span><span>\uc0\u8730 5 - 2</span></span>",\
+                nudge: "Multiply top and bottom by the conjugate (\uc0\u8730 5 + 2), using (a - b)(a + b) = a\'b2 - b\'b2 in the denominator.",\
+                options: [\
+                    \{\
+                        text: "6\uc0\u8730 5 + 12",\
+                        correct: true,\
+                        rightNote: "Brilliant! The denominator became (\uc0\u8730 5)\'b2 - 2\'b2 = 5 - 4 = 1, leaving 6(\u8730 5 + 2) = 6\u8730 5 + 12."\
+                    \},\
+                    \{\
+                        text: "6\uc0\u8730 5 - 12",\
+                        correct: false,\
+                        wrongNote: "So close! To cancel the radical in \uc0\u8730 5 - 2, multiply by the opposite-sign conjugate (\u8730 5 + 2), which gives +12 when distributing the 6."\
+                    \},\
+                    \{\
+                        text: "<span class='frac'><span>6\uc0\u8730 5 + 12</span><span>9</span></span>",\
+                        correct: false,\
+                        wrongNote: "Check the denominator arithmetic: (\uc0\u8730 5)\'b2 is 5 (not 5 again) and 2\'b2 is 4, so 5 - 4 = 1 (instead of 5 + 4 = 9)."\
+                    \},\
+                    \{\
+                        text: "<span class='frac'><span>6\uc0\u8730 5</span><span>5 - 2</span></span>",\
+                        correct: false,\
+                        wrongNote: "When there are two terms in the denominator (\uc0\u8730 5 - 2), multiplying only by \u8730 5 leaves -2\u8730 5 behind. Use the full conjugate (\u8730 5 + 2) instead!"\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Multiply numerator and denominator by <span class='math'>(\uc0\u8730 5 + 2)</span>.",\
+                    "<strong>Step 2:</strong> Denominator: <span class='math'>(\uc0\u8730 5)\'b2 - (2)\'b2 = 5 - 4 = 1</span>.",\
+                    "<strong>Step 3:</strong> Numerator: <span class='math'>6(\uc0\u8730 5 + 2) = 6\u8730 5 + 12</span> \u8594  <strong>6\u8730 5 + 12</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q12",\
+                unit: "3",\
+                skill: "Radical Equations & Extraneous Roots",\
+                type: "mc",\
+                prompt: "Solve the radical equation carefully and check for extraneous solutions:",\
+                mathDisplay: "\uc0\u8730 (x + 7) = x + 1",\
+                nudge: "Square both sides (remembering (x + 1)\'b2 = x\'b2 + 2x + 1), solve the quadratic, and test BOTH numbers in the original equation.",\
+                options: [\
+                    \{\
+                        text: "x = 2 only (x = -3 is extraneous)",\
+                        correct: true,\
+                        rightNote: "Way to check your work! When you plugged x = -3 back in, \uc0\u8730 4 = 2 while -3 + 1 = -2, so you caught the extraneous root and kept only x = 2."\
+                    \},\
+                    \{\
+                        text: "x = 2 and x = -3",\
+                        correct: false,\
+                        wrongNote: "Your factoring (x + 3)(x - 2) = 0 was spot on! Always take that last 5-second step to test both roots in \uc0\u8730 (x + 7) = x + 1: x = -3 gives \u8730 4 = -2, which is false, making x = -3 extraneous."\
+                    \},\
+                    \{\
+                        text: "x = -3 only (x = 2 is extraneous)",\
+                        correct: false,\
+                        wrongNote: "Test both in the original equation: x = 2 gives \uc0\u8730 9 = 3 (true!), whereas x = -3 gives \u8730 4 = -2 (false). So x = 2 is the keeper!"\
+                    \},\
+                    \{\
+                        text: "x = 6 only",\
+                        correct: false,\
+                        wrongNote: "Watch out when squaring (x + 1)\'b2\'97it expands to x\'b2 + 2x + 1 (not x\'b2 + 1). That gives x\'b2 + x - 6 = 0, which factors into (x + 3)(x - 2) = 0."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Square both sides: <span class='math'>x + 7 = (x + 1)\'b2 = x\'b2 + 2x + 1</span>.",\
+                    "<strong>Step 2:</strong> Move all terms to one side: <span class='math'>x\'b2 + x - 6 = 0 \uc0\u8594  (x + 3)(x - 2) = 0</span>.",\
+                    "<strong>Step 3:</strong> Test <span class='math'>x = 2</span>: <span class='math'>\uc0\u8730 9 = 3</span> (Valid!). Test <span class='math'>x = -3</span>: <span class='math'>\u8730 4 \u8800  -2</span> (Extraneous).",\
+                    "<strong>Final Answer:</strong> <strong>x = 2 only</strong>."\
+                ]\
+            \},\
+\
+            // UNIT 4\
+            \{\
+                id: "q13",\
+                unit: "4",\
+                skill: "Condensing Logarithmic Expressions",\
+                type: "mc",\
+                prompt: "Condense the expression into a single logarithm:",\
+                mathDisplay: "2\'b7log(x) + log(y) - 3\'b7log(z)",\
+                nudge: "Move coefficients in front of logs up into exponents first, then combine '+' as multiplication and '-' as division.",\
+                options: [\
+                    \{\
+                        text: "log( <span class='frac'><span>x\'b2y</span><span>z\'b3</span></span> )",\
+                        correct: true,\
+                        rightNote: "Clean execution! Power rule first (x\'b2 and z\'b3), then '+' puts x\'b2y in the numerator and '-' puts z\'b3 in the denominator."\
+                    \},\
+                    \{\
+                        text: "log( <span class='frac'><span>2xy</span><span>3z</span></span> )",\
+                        correct: false,\
+                        wrongNote: "Watch the Power Rule: numbers multiplying in front of a log become exponents (x\'b2 and z\'b3), rather than staying coefficients inside the log."\
+                    \},\
+                    \{\
+                        text: "log(x\'b2 + y - z\'b3)",\
+                        correct: false,\
+                        wrongNote: "You nailed the exponents x\'b2 and z\'b3! Remember that adding logs turns into multiplication inside a single log, and subtracting turns into division."\
+                    \},\
+                    \{\
+                        text: "log(x\'b2yz\'b3)",\
+                        correct: false,\
+                        wrongNote: "Almost! Since 3\'b7log(z) has a minus sign in front of it, z\'b3 goes in the denominator rather than multiplying on top."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1 (Power Rule):</strong> <span class='math'>log(x\'b2) + log(y) - log(z\'b3)</span>.",\
+                    "<strong>Step 2 (Product & Quotient Rules):</strong> Combine into one fraction \uc0\u8594  <strong>log( x\'b2y / z\'b3 )</strong>."\
+                ]\
+            \},\
+            \{\
+                id: "q14",\
+                unit: "4",\
+                skill: "Solving Exponential Equations (Common Base)",\
+                type: "input",\
+                prompt: "Solve the exponential equation for x:",\
+                mathDisplay: "4<sup>2x - 1</sup> = 8<sup>x + 2</sup>",\
+                placeholder: "Enter an integer",\
+                nudge: "Rewrite both 4 and 8 as powers of 2 (4 = 2\'b2 and 8 = 2\'b3), multiply the exponents, and set them equal.",\
+                accepted: ["8"],\
+                rightNote: "Super sharp! Rewriting as 2^(4x - 2) = 2^(3x + 6) and equating the exponents led straight to x = 8.",\
+                wrongDiagnosis: (val) => \{\
+                    if (val === "3") \{\
+                        return "It looks like you might have set 2x - 1 = x + 2 directly without matching the bases first! Since 4 = 2\'b2 and 8 = 2\'b3, multiply the left exponent by 2 and the right exponent by 3.";\
+                    \}\
+                    if (val === "4") \{\
+                        return "Check your distribution when rewriting 4 = 2\'b2 and 8 = 2\'b3: 2(2x - 1) = 4x - 2 and 3(x + 2) = 3x + 6. Setting 4x - 2 = 3x + 6 gives x = 8.";\
+                    \}\
+                    return "Let\'92s rewrite both 4 and 8 in base 2 so we can drop the bases and solve a simple linear equation.";\
+                \},\
+                steps: [\
+                    "<strong>Step 1:</strong> Rewrite in base 2: <span class='math'>(2\'b2)<sup>2x - 1</sup> = (2\'b3)<sup>x + 2</sup></span>.",\
+                    "<strong>Step 2:</strong> Multiply exponents: <span class='math'>2<sup>4x - 2</sup> = 2<sup>3x + 6</sup></span>.",\
+                    "<strong>Step 3:</strong> Equate exponents: <span class='math'>4x - 2 = 3x + 6 \uc0\u8594  x = 8</span>."\
+                ]\
+            \},\
+            \{\
+                id: "q15",\
+                unit: "4",\
+                skill: "Finding Inverse Functions",\
+                type: "mc",\
+                prompt: "Find the inverse function f\uc0\u8315 \'b9(x) for the exponential function below:",\
+                mathDisplay: "f(x) = 3\uc0\u739  + 4",\
+                nudge: "Replace f(x) with y, swap x and y to get x = 3\uc0\u696  + 4, isolate 3\u696 , and rewrite in log base 3.",\
+                options: [\
+                    \{\
+                        text: "f\uc0\u8315 \'b9(x) = log\u8323 (x - 4)",\
+                        correct: true,\
+                        rightNote: "Spot on! You swapped x and y, subtracted 4 first to isolate 3\uc0\u696 , and then converted cleanly into log base 3."\
+                    \},\
+                    \{\
+                        text: "f\uc0\u8315 \'b9(x) = log\u8323 (x) - 4",\
+                        correct: false,\
+                        wrongNote: "Check the order of operations when solving x = 3\uc0\u696  + 4 for y: subtract 4 from x first (x - 4 = 3\u696 ) before converting to log\u8323 , so the - 4 lands inside the parentheses."\
+                    \},\
+                    \{\
+                        text: "f\uc0\u8315 \'b9(x) = log\u8323 (x + 4)",\
+                        correct: false,\
+                        wrongNote: "Almost! When you move +4 across the equals sign in x = 3\uc0\u696  + 4, it becomes x - 4 inside the logarithm."\
+                    \},\
+                    \{\
+                        text: "f\uc0\u8315 \'b9(x) = 3<sup>x - 4</sup>",\
+                        correct: false,\
+                        wrongNote: "Remember that the inverse of an exponential function (base 3) is a logarithm (base 3)!"\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Swap <span class='math'>x</span> and <span class='math'>y</span>: <span class='math'>x = 3\uc0\u696  + 4</span>.",\
+                    "<strong>Step 2:</strong> Isolate the exponential term: <span class='math'>x - 4 = 3\uc0\u696 </span>.",\
+                    "<strong>Step 3:</strong> Convert to log form \uc0\u8594  <strong>f\u8315 \'b9(x) = log\u8323 (x - 4)</strong>."\
+                ]\
+            \},\
+\
+            // UNIT 5\
+            \{\
+                id: "q16",\
+                unit: "5",\
+                skill: "Circles in Standard Form",\
+                type: "mc",\
+                prompt: "Find the center and radius of the circle given by the equation:",\
+                mathDisplay: "(x + 4)\'b2 + (y - 7)\'b2 = 49",\
+                nudge: "Compare with (x - h)\'b2 + (y - k)\'b2 = r\'b2: flip the signs inside the parentheses for (h, k) and take \uc0\u8730 49 for r.",\
+                options: [\
+                    \{\
+                        text: "Center: (-4, 7), Radius: 7",\
+                        correct: true,\
+                        rightNote: "You didn\'92t fall for either classic trap! You flipped +4 to -4, -7 to +7, and took the square root of 49 to get r = 7."\
+                    \},\
+                    \{\
+                        text: "Center: (4, -7), Radius: 7",\
+                        correct: false,\
+                        wrongNote: "You got the radius r = 7 right! Just remember 'Opposite Signs Inside' for (x - h)\'b2 + (y - k)\'b2: (x + 4) means h = -4, and (y - 7) means k = +7."\
+                    \},\
+                    \{\
+                        text: "Center: (-4, 7), Radius: 49",\
+                        correct: false,\
+                        wrongNote: "You nailed the center (-4, 7) with the opposite signs! Don\'92t forget the number on the right side is r\'b2, so take \uc0\u8730 49 = 7 for the radius."\
+                    \},\
+                    \{\
+                        text: "Center: (4, -7), Radius: 49",\
+                        correct: false,\
+                        wrongNote: "Two quick tweaks: flip the signs inside the parentheses to get (-4, 7), and take the square root of 49 to get radius 7."\
+                    \}\
+                ],\
+                steps: [\
+                    "<strong>Step 1:</strong> Match <span class='math'>(x - h)\'b2 + (y - k)\'b2 = r\'b2</span>.",\
+                    "<strong>Step 2:</strong> <span class='math'>h = -4</span> and <span class='math'>k = 7</span> \uc0\u8594  Center <strong>(-4, 7)</strong>.",\
+                    "<strong>Step 3:</strong> <span class='math'>r\'b2 = 49 \uc0\u8594  r = \u8730 49 = 7</span>."\
+                ]\
+            \},\
+            \{\
+                id: "q17",\
+                unit: "5",\
+                skill: "Arithmetic Sequence nth Term",\
+                type: "input",\
+                prompt: "Find the 15th term (a\uc0\u8321 \u8325 ) of the arithmetic sequence:",\
+                mathDisplay: "4,  9,  14,  19, ...",\
+                placeholder: "Enter an integer",\
+                nudge: "Use a\uc0\u8345  = a\u8321  + (n - 1)d with first term a\u8321  = 4, common difference d = 5, and n = 15.",\
+                accepted: ["74"],\
+                rightNote: "Right on target! Using (15 - 1) = 14 steps of +5 from 4 gave 4 + 70 = 74.",\
+                wrongDiagnosis: (val) => \{\
+                    if (val === "79") \{\
+                        return "So close! It looks like you multiplied 15 \'d7 5 instead of (15 - 1) \'d7 5. Since the first term (4) is already counted, you only add d fourteen times: 4 + 14(5) = 74.";\
+                    \}\
+                    return "Let\'92s plug a\uc0\u8321  = 4, d = 5, and n = 15 into a\u8345  = a\u8321  + (n - 1)d together.";\
+                \},\
+                steps: [\
+                    "<strong>Step 1:</strong> First term <span class='math'>a\uc0\u8321  = 4</span>, common difference <span class='math'>d = 9 - 4 = 5</span>.",\
+                    "<strong>Step 2:</strong> <span class='math'>a\uc0\u8321 \u8325  = 4 + (15 - 1)(5) = 4 + 14(5)</span>.",\
+                    "<strong>Step 3:</strong> <span class='math'>4 + 70 = 74</span>."\
+                ]\
+            \},\
+            \{\
+                id: "q18",\
+                unit: "5",\
+                skill: "Infinite Geometric Series Sum",\
+                type: "input",\
+                prompt: "Find the sum of the infinite geometric series:",\
+                mathDisplay: "24 + 12 + 6 + 3 + ...",\
+                placeholder: "Enter an integer",\
+                nudge: "Find the common ratio r = 12 / 24 = 0.5, then plug into S = a\uc0\u8321  / (1 - r).",\
+                accepted: ["48"],\
+                rightNote: "Clean finish! Since r = 1/2 (|r| < 1), dividing 24 by (1 - 1/2) = 1/2 doubles 24 to give 48.",\
+                wrongDiagnosis: (val) => \{\
+                    if (val === "12") \{\
+                        return "Careful with dividing by a fraction: 24 \'f7 (1/2) is the same as 24 \'d7 2 = 48 (rather than 24 \'d7 1/2).";\
+                    \}\
+                    return "Identify a\uc0\u8321  = 24 and r = 12/24 = 1/2, then use S = a\u8321  / (1 - r).";\
+                \},\
+                steps: [\
+                    "<strong>Step 1:</strong> <span class='math'>a\uc0\u8321  = 24</span> and <span class='math'>r = 12 / 24 = 0.5</span>.",\
+                    "<strong>Step 2:</strong> Since <span class='math'>|0.5| &lt; 1</span>, <span class='math'>S = 24 / (1 - 0.5) = 24 / 0.5</span>.",\
+                    "<strong>Step 3:</strong> <span class='math'>24 \'f7 0.5 = 48</span>."\
+                ]\
+            \}\
+        ];\
+\
+        /* ==========================================================================\
+           STATE & RENDERING ENGINE\
+           ========================================================================== */\
+        const state = \{\
+            notesRead: new Set(),\
+            mastered: new Set(),\
+            needsReview: new Set(),\
+            activeUnit: "all",\
+            guidedMode: false,\
+            guidedIndex: 0\
+        \};\
+\
+        function renderAll() \{\
+            const container = document.getElementById("studyContent");\
+            container.innerHTML = "";\
+\
+            UNITS_DATA.forEach(unit => \{\
+                const unitQs = QUESTIONS_DATA.filter(q => q.unit === unit.id);\
+                const section = document.createElement("section");\
+                section.className = "unit-section";\
+                section.id = `unit-section-$\{unit.id\}`;\
+                section.dataset.unit = unit.id;\
+\
+                const isNoteRead = state.notesRead.has(unit.id);\
+\
+                section.innerHTML = `\
+                    <div class="unit-header">\
+                        <h2>$\{unit.title\}</h2>\
+                        <span class="unit-standard-tag">$\{unit.standard\}</span>\
+                    </div>\
+\
+                    <div class="guidelines-card">\
+                        <div class="guidelines-top">\
+                            <div class="guidelines-title">\
+                                <span>\uc0\u55357 \u56531 </span>\
+                                <span>Golden Rules &amp; Step-by-Step Guidelines</span>\
+                            </div>\
+                            <button class="notebook-btn $\{isNoteRead ? 'checked' : ''\}" id="note-btn-$\{unit.id\}" onclick="toggleNoteRead('$\{unit.id\}')">\
+                                $\{isNoteRead ? '\uc0\u10003  Added to My Notebook' : '+ Mark Notes as Read'\}\
+                            </button>\
+                        </div>\
+                        <div class="rules-grid">\
+                            $\{unit.rules.map(r => `\
+                                <div class="rule-box">\
+                                    <span class="rule-hook">$\{r.hook\}</span>\
+                                    <h4>$\{r.title\}</h4>\
+                                    <div>$\{r.body\}</div>\
+                                </div>\
+                            `).join("")\}\
+                        </div>\
+                    </div>\
+\
+                    <div class="practice-list">\
+                        $\{unitQs.map((q, idx) => renderProblemCard(q, idx + 1)).join("")\}\
+                    </div>\
+                `;\
+\
+                container.appendChild(section);\
+            \});\
+\
+            updateProgressUI();\
+        \}\
+\
+        function renderProblemCard(q, localNum) \{\
+            const isMastered = state.mastered.has(q.id);\
+            const letters = ["A", "B", "C", "D"];\
+\
+            let interactionHTML = "";\
+            if (q.type === "mc") \{\
+                interactionHTML = `\
+                    <div class="options-grid" id="opts-$\{q.id\}">\
+                        $\{q.options.map((opt, i) => `\
+                            <button class="option-btn" id="opt-$\{q.id\}-$\{i\}" onclick="handleMC('$\{q.id\}', $\{i\})">\
+                                <span class="option-letter">$\{letters[i]\}</span>\
+                                <span>$\{opt.text\}</span>\
+                            </button>\
+                        `).join("")\}\
+                    </div>\
+                `;\
+            \} else \{\
+                interactionHTML = `\
+                    <div class="input-row">\
+                        <input type="text" class="math-input" id="inp-$\{q.id\}" placeholder="$\{q.placeholder\}" onkeydown="if(event.key==='Enter') handleInput('$\{q.id\}')">\
+                        <button class="btn-check" onclick="handleInput('$\{q.id\}')">Check My Work</button>\
+                    </div>\
+                `;\
+            \}\
+\
+            return `\
+                <article class="problem-card $\{isMastered ? 'mastered' : ''\}" id="card-$\{q.id\}" data-qid="$\{q.id\}" data-unit="$\{q.unit\}">\
+                    <div class="problem-meta">\
+                        <span class="problem-badge">Practice $\{q.unit\}.$\{localNum\} \'95 $\{q.skill\}</span>\
+                        <span class="mastery-status $\{isMastered ? 'done' : ''\}" id="status-$\{q.id\}">\
+                            $\{isMastered ? '\uc0\u10003  Mastered' : 'Ready to Try'\}\
+                        </span>\
+                    </div>\
+                    <div class="problem-question">$\{q.prompt\}</div>\
+                    <div class="math-block">$\{q.mathDisplay\}</div>\
+\
+                    <div class="nudge-row">\
+                        <button class="nudge-btn" onclick="toggleNudge('$\{q.id\}')">\
+                            <span>\uc0\u55357 \u56481 </span> Need a Gentle Nudge? (Step 1 Hint)\
+                        </button>\
+                        <div class="nudge-box" id="nudge-$\{q.id\}">$\{q.nudge\}</div>\
+                    </div>\
+\
+                    $\{interactionHTML\}\
+\
+                    <div class="feedback-panel" id="fb-$\{q.id\}"></div>\
+                </article>\
+            `;\
+        \}\
+\
+        /* ==========================================================================\
+           INTERACTION HANDLERS\
+           ========================================================================== */\
+        function toggleNoteRead(unitId) \{\
+            if (state.notesRead.has(unitId)) \{\
+                state.notesRead.delete(unitId);\
+            \} else \{\
+                state.notesRead.add(unitId);\
+            \}\
+            const btn = document.getElementById(`note-btn-$\{unitId\}`);\
+            if (btn) \{\
+                const active = state.notesRead.has(unitId);\
+                btn.classList.toggle("checked", active);\
+                btn.innerHTML = active ? "\uc0\u10003  Added to My Notebook" : "+ Mark Notes as Read";\
+            \}\
+            updateProgressUI();\
+        \}\
+\
+        function toggleNudge(qid) \{\
+            const box = document.getElementById(`nudge-$\{qid\}`);\
+            if (box) box.classList.toggle("open");\
+        \}\
+\
+        function handleMC(qid, optIndex) \{\
+            const q = QUESTIONS_DATA.find(item => item.id === qid);\
+            const chosen = q.options[optIndex];\
+            const fb = document.getElementById(`fb-$\{qid\}`);\
+\
+            // Disable all option buttons for this question until reset or if right\
+            q.options.forEach((_, i) => \{\
+                const b = document.getElementById(`opt-$\{qid\}-$\{i\}`);\
+                b.disabled = true;\
+                b.classList.remove("selected-right", "selected-wrong");\
+            \});\
+\
+            const chosenBtn = document.getElementById(`opt-$\{qid\}-$\{optIndex\}`);\
+\
+            if (chosen.correct) \{\
+                chosenBtn.classList.add("selected-right");\
+                markQuestionRight(q, chosen.rightNote, fb);\
+            \} else \{\
+                chosenBtn.classList.add("selected-wrong");\
+                markQuestionWrong(q, chosen.wrongNote, fb);\
+            \}\
+        \}\
+\
+        function handleInput(qid) \{\
+            const q = QUESTIONS_DATA.find(item => item.id === qid);\
+            const inp = document.getElementById(`inp-$\{qid\}`);\
+            const fb = document.getElementById(`fb-$\{qid\}`);\
+            const raw = inp.value.trim().toLowerCase().replace(/\\s+/g, "").replace(/^x=/, "");\
+\
+            if (!raw) \{\
+                inp.focus();\
+                return;\
+            \}\
+\
+            const isRight = q.accepted.some(ans => ans.toLowerCase().replace(/\\s+/g, "") === raw);\
+\
+            if (isRight) \{\
+                inp.disabled = true;\
+                markQuestionRight(q, q.rightNote, fb);\
+            \} else \{\
+                const diagnosis = q.wrongDiagnosis(raw);\
+                markQuestionWrong(q, diagnosis, fb);\
+            \}\
+        \}\
+\
+        function markQuestionRight(q, noteText, fbEl) \{\
+            state.mastered.add(q.id);\
+            state.needsReview.delete(q.id);\
+\
+            const card = document.getElementById(`card-$\{q.id\}`);\
+            const status = document.getElementById(`status-$\{q.id\}`);\
+            if (card) card.classList.add("mastered");\
+            if (status) \{\
+                status.textContent = "\uc0\u10003  Mastered";\
+                status.classList.add("done");\
+            \}\
+\
+            fbEl.className = "feedback-panel right";\
+            fbEl.innerHTML = `\
+                <div class="feedback-header"><span>\uc0\u55356 \u57119 </span> <span>You\'92ve Got It, Braylon!</span></div>\
+                <div class="feedback-body">\
+                    <p>$\{noteText\}</p>\
+                    <div class="step-walkthrough">\
+                        <strong>Clean Solution Recap:</strong><br>\
+                        $\{q.steps.join("<br>")\}\
+                    </div>\
+                </div>\
+            `;\
+\
+            updateProgressUI();\
+        \}\
+\
+        function markQuestionWrong(q, coachingText, fbEl) \{\
+            if (!state.mastered.has(q.id)) \{\
+                state.needsReview.add(q.id);\
+            \}\
+\
+            const status = document.getElementById(`status-$\{q.id\}`);\
+            if (status && !state.mastered.has(q.id)) \{\
+                status.textContent = "\uc0\u8635  Let\'92s Revisit";\
+            \}\
+\
+            fbEl.className = "feedback-panel wrong";\
+            fbEl.innerHTML = `\
+                <div class="feedback-header"><span>\uc0\u55357 \u56475 </span> <span>Almost There \'97 Let\'92s Look at What Happened</span></div>\
+                <div class="feedback-body">\
+                    <p>$\{coachingText\}</p>\
+                    <div class="step-walkthrough">\
+                        <strong>Step-by-Step Guideline:</strong><br>\
+                        $\{q.steps.join("<br>")\}\
+                    </div>\
+                    <button class="try-again-btn" onclick="resetQuestion('$\{q.id\}')">Try Again to Lock It In</button>\
+                </div>\
+            `;\
+\
+            updateProgressUI();\
+        \}\
+\
+        function resetQuestion(qid) \{\
+            const q = QUESTIONS_DATA.find(item => item.id === qid);\
+            const fb = document.getElementById(`fb-$\{qid\}`);\
+            fb.className = "feedback-panel";\
+            fb.innerHTML = "";\
+\
+            if (q.type === "mc") \{\
+                q.options.forEach((_, i) => \{\
+                    const b = document.getElementById(`opt-$\{qid\}-$\{i\}`);\
+                    b.disabled = false;\
+                    b.classList.remove("selected-right", "selected-wrong");\
+                \});\
+            \} else \{\
+                const inp = document.getElementById(`inp-$\{qid\}`);\
+                inp.disabled = false;\
+                inp.value = "";\
+                inp.focus();\
+            \}\
+        \}\
+\
+        /* ==========================================================================\
+           FILTERING, GUIDED PRACTICE & CLEAN STUDY SHEET MODES\
+           ========================================================================== */\
+        function filterUnit(unitId) \{\
+            if (state.guidedMode) \{\
+                toggleGuidedPractice();\
+            \}\
+            state.activeUnit = unitId;\
+\
+            document.querySelectorAll(".unit-tab").forEach(tab => \{\
+                tab.classList.toggle("active", tab.dataset.unit === unitId);\
+            \});\
+\
+            document.querySelectorAll(".unit-section").forEach(sec => \{\
+                sec.style.display = (unitId === "all" || sec.dataset.unit === unitId) ? "block" : "none";\
+            \});\
+        \}\
+\
+        function toggleGuidedPractice() \{\
+            state.guidedMode = !state.guidedMode;\
+            const btn = document.getElementById("guidedModeBtn");\
+            const banner = document.getElementById("guidedBanner");\
+\
+            if (state.guidedMode) \{\
+                // Exit study sheet mode if active\
+                document.body.classList.remove("study-sheet-mode");\
+                document.getElementById("sheetToggleBtn").textContent = "Clean Study Sheet View";\
+\
+                btn.textContent = "Show Full Guide";\
+                banner.classList.add("active");\
+                state.guidedIndex = 0;\
+                renderGuidedFocus();\
+            \} else \{\
+                btn.textContent = "Start Guided Practice (1-by-1)";\
+                banner.classList.remove("active");\
+                document.querySelectorAll(".guidelines-card").forEach(c => c.style.display = "block");\
+                document.querySelectorAll(".problem-card").forEach(c => c.style.display = "block");\
+                filterUnit(state.activeUnit);\
+            \}\
+        \}\
+\
+        function stepGuided(delta) \{\
+            state.guidedIndex = (state.guidedIndex + delta + QUESTIONS_DATA.length) % QUESTIONS_DATA.length;\
+            renderGuidedFocus();\
+        \}\
+\
+        function renderGuidedFocus() \{\
+            const currentQ = QUESTIONS_DATA[state.guidedIndex];\
+            document.getElementById("guidedTitle").textContent =\
+                `Guided Practice: Question $\{state.guidedIndex + 1\} of $\{QUESTIONS_DATA.length\} (Unit $\{currentQ.unit\})`;\
+\
+            document.querySelectorAll(".unit-section").forEach(sec => \{\
+                sec.style.display = sec.dataset.unit === currentQ.unit ? "block" : "none";\
+            \});\
+\
+            document.querySelectorAll(".guidelines-card").forEach(card => \{\
+                card.style.display = "none";\
+            \});\
+\
+            document.querySelectorAll(".problem-card").forEach(card => \{\
+                card.style.display = card.dataset.qid === currentQ.id ? "block" : "none";\
+            \});\
+        \}\
+\
+        function toggleStudySheetMode() \{\
+            if (state.guidedMode) \{\
+                toggleGuidedPractice();\
+            \}\
+            const active = document.body.classList.toggle("study-sheet-mode");\
+            document.getElementById("sheetToggleBtn").textContent = active\
+                ? "Back to Interactive Practice"\
+                : "Clean Study Sheet View";\
+        \}\
+\
+        /* ==========================================================================\
+           PROGRESS & END-OF-GUIDE REFLECTION SUMMARY\
+           ========================================================================== */\
+        function updateProgressUI() \{\
+            const totalUnits = UNITS_DATA.length;\
+            const totalQs = QUESTIONS_DATA.length;\
+            const notesDone = state.notesRead.size;\
+            const masteredDone = state.mastered.size;\
+\
+            document.getElementById("notesCount").textContent = `$\{notesDone\}/$\{totalUnits\}`;\
+            document.getElementById("masteredCount").textContent = `$\{masteredDone\}/$\{totalQs\}`;\
+            document.getElementById("progressBarFill").style.width = `$\{Math.round((masteredDone / totalQs) * 100)\}%`;\
+\
+            // Update Reflection Card Lists\
+            const masteredListEl = document.getElementById("masteredSkillsList");\
+            const reviewListEl = document.getElementById("reviewSkillsList");\
+\
+            document.getElementById("masteredSummaryCount").textContent = masteredDone;\
+            document.getElementById("reviewSummaryCount").textContent = state.needsReview.size;\
+\
+            if (masteredDone === 0) \{\
+                masteredListEl.innerHTML = `<li style="color: var(--text-muted); font-style: italic;">Complete any practice problem above to see your mastered skills appear here!</li>`;\
+            \} else \{\
+                masteredListEl.innerHTML = Array.from(state.mastered).map(qid => \{\
+                    const q = QUESTIONS_DATA.find(item => item.id === qid);\
+                    return `<li><span>\uc0\u10003 </span> <span>Unit $\{q.unit\}: $\{q.skill\}</span></li>`;\
+                \}).join("");\
+            \}\
+\
+            if (state.needsReview.size === 0) \{\
+                reviewListEl.innerHTML = `<li style="color: var(--text-muted); font-style: italic;">Nothing flagged right now\'97you\'92re cruising smoothly!</li>`;\
+            \} else \{\
+                reviewListEl.innerHTML = Array.from(state.needsReview).map(qid => \{\
+                    const q = QUESTIONS_DATA.find(item => item.id === qid);\
+                    return `<li><span>\uc0\u8635 </span> <span>Unit $\{q.unit\}: $\{q.skill\}</span></li>`;\
+                \}).join("");\
+            \}\
+        \}\
+\
+        // Initialize on load\
+        window.addEventListener("DOMContentLoaded", renderAll);\
+    </script>\
+</body>\
+</html>}
